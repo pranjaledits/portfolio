@@ -1,0 +1,9 @@
+// Cloudflare Workers config: serves this folder as a static site (no server code).
+// "name" must match the project name in the Cloudflare dashboard.
+{
+  "name": "pranjaledits",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./"
+  }
+}
