@@ -1,0 +1,9 @@
+# Cloudflare Pages headers (GitHub Pages ignores this file)
+/videos/*
+  Cache-Control: public, max-age=86400
+
+/videos/hls/*.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+
+/videos/hls/*.ts
+  Content-Type: video/mp2t

@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="videos/reel.jpg">
+<script async src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 
 <style>
 /* VOICE occasion: a working editor's portfolio, confident and clean
@@ -314,27 +315,29 @@ const SITE = {
 };
 
 /* Your edits. Order here is the order on the site.
-   Your own file:  id: "NAME", video: "videos/NAME.mp4", poster: "videos/posters/NAME.jpg"
-                   (keep each file under 50 MB for GitHub)
+   Your own video: id: "YOUTUBE_ID", own: true
+                   Streams from videos/hls/ID/ (several qualities, like YouTube), with a
+                   hover clip in videos/preview/ID.mp4 and thumbnail videos/posters/ID.jpg.
+                   If streaming fails it falls back to the YouTube upload with that ID.
    YouTube embed:  id: "ID", youtube: "ID"   (the part after v= or /shorts/)
    tall: true      for vertical videos (they go in the Shorts row)
    featured: true  makes one landscape video big, with a note beside it
    length:         shown on the thumbnail, e.g. "1:12" */
 const WORKS = [
-  { id: "MfAQJ_S0PNA", title: "What no sleep does to your brain", type: "Animated psychology Short", length: "0:47", tall: true, video: "videos/MfAQJ_S0PNA.mp4", poster: "videos/posters/MfAQJ_S0PNA.jpg" },
-  { id: "XzIercoJqX0", title: "She threw a trolley at a cop car",  type: "Commentary Short",          length: "0:24", tall: true, video: "videos/XzIercoJqX0.mp4", poster: "videos/posters/XzIercoJqX0.jpg" },
-  { id: "V2fYe-DUsUM", title: "He flipped off a royal guard",      type: "Commentary Short",          length: "0:18", tall: true, video: "videos/V2fYe-DUsUM.mp4", poster: "videos/posters/V2fYe-DUsUM.jpg" },
-  { id: "OeMRE6h3V6w", title: "10 people vanished. The ship kept sailing", type: "Documentary-style Short", length: "0:35", tall: true, video: "videos/OeMRE6h3V6w.mp4", poster: "videos/posters/OeMRE6h3V6w.jpg" },
+  { id: "MfAQJ_S0PNA", title: "What no sleep does to your brain", type: "Animated psychology Short", length: "0:47", tall: true, own: true },
+  { id: "XzIercoJqX0", title: "She threw a trolley at a cop car",  type: "Commentary Short",          length: "0:24", tall: true, own: true },
+  { id: "V2fYe-DUsUM", title: "He flipped off a royal guard",      type: "Commentary Short",          length: "0:18", tall: true, own: true },
+  { id: "OeMRE6h3V6w", title: "10 people vanished. The ship kept sailing", type: "Documentary-style Short", length: "0:35", tall: true, own: true },
   { id: "iyGJWLVMHYA", title: "Cinema.",                           type: "Football Short for sjfootball", length: "0:42", tall: true, youtube: "iyGJWLVMHYA" },
 
   { id: "Zc6FgLPK1u4", title: "Valorant edit", type: "Gaming", length: "0:58", featured: true,
     note: "A one-minute Valorant edit with motion-blur transitions, colour shifts and glow effects.",
-    video: "videos/Zc6FgLPK1u4.mp4", poster: "videos/posters/Zc6FgLPK1u4.jpg" },
-  { id: "Dp3IESaTwDk", title: "Documentary",               type: "Documentary",  length: "1:18", video: "videos/Dp3IESaTwDk.mp4", poster: "videos/posters/Dp3IESaTwDk.jpg" },
-  { id: "lFVOBqX_5FE", title: "Valorant montage",          type: "Gaming",       length: "2:18", video: "videos/lFVOBqX_5FE.mp4", poster: "videos/posters/lFVOBqX_5FE.jpg" },
-  { id: "HvUOHme0ZlU", title: "Financial advice",          type: "Talking head", length: "1:12", video: "videos/HvUOHme0ZlU.mp4", poster: "videos/posters/HvUOHme0ZlU.jpg" },
-  { id: "jG3_yLvm8sA", title: "Humorous and meme content", type: "Long format",  length: "0:34", video: "videos/jG3_yLvm8sA.mp4", poster: "videos/posters/jG3_yLvm8sA.jpg" },
-  { id: "oj4H2gVJph8", title: "Meme-heavy content",        type: "YouTube",      length: "0:20", video: "videos/oj4H2gVJph8.mp4", poster: "videos/posters/oj4H2gVJph8.jpg" },
+    own: true },
+  { id: "Dp3IESaTwDk", title: "Documentary",               type: "Documentary",  length: "1:18", own: true },
+  { id: "lFVOBqX_5FE", title: "Valorant montage",          type: "Gaming",       length: "2:18", own: true },
+  { id: "HvUOHme0ZlU", title: "Financial advice",          type: "Talking head", length: "1:12", own: true },
+  { id: "jG3_yLvm8sA", title: "Humorous and meme content", type: "Long format",  length: "0:34", own: true },
+  { id: "oj4H2gVJph8", title: "Meme-heavy content",        type: "YouTube",      length: "0:20", own: true },
   { id: "WF7i8mt6y7A", title: "A slow autumn day in my life", type: "Vlog for Laurissa Adame", length: "12:49", youtube: "WF7i8mt6y7A" }
 ];
 
@@ -356,6 +359,12 @@ const REEL = { src: "videos/reel.mp4", clips: [
 const $ = id => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const byId = Object.fromEntries(WORKS.map(w => [w.id, w]));
+WORKS.forEach(w => {
+  if (!w.own) return;
+  w.hls = "videos/hls/" + w.id + "/master.m3u8";
+  w.preview = "videos/preview/" + w.id + ".mp4";
+  w.poster = w.poster || "videos/posters/" + w.id + ".jpg";
+});
 const posterOf = w => w.poster || (w.youtube ? "https://i.ytimg.com/vi/" + w.youtube + "/hqdefault.jpg" : "");
 
 document.querySelectorAll("[data-name]").forEach(el => el.textContent = SITE.name);
@@ -385,26 +394,44 @@ if (SITE.instagram) addLink("Instagram", SITE.instagram, true);
 
 /* Popup player */
 const modal = $("modal"), stage = $("stage"), closeBtn = $("closeBtn"), reel = $("reel");
-let opener = null, reelWasPlaying = false;
+let opener = null, reelWasPlaying = false, hls = null;
+function youtubeFrame(id, title) {
+  const f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  f.title = title;
+  return f;
+}
+/* Own videos stream as HLS: quality adapts to the viewer's connection, like YouTube.
+   Safari plays HLS natively; other browsers use hls.js. If neither works, use YouTube. */
+function streamPlayer(w) {
+  const v = document.createElement("video");
+  v.controls = true; v.autoplay = true; v.playsInline = true; v.poster = w.poster; v.title = w.title;
+  if (window.Hls && Hls.isSupported()) {
+    hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
+    hls.on(Hls.Events.ERROR, (e, d) => {
+      if (!d.fatal) return;
+      if (d.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
+      else if (d.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
+      else { hls.destroy(); hls = null; stage.replaceChildren(youtubeFrame(w.id, w.title)); }
+    });
+    hls.loadSource(w.hls); hls.attachMedia(v);
+  } else if (v.canPlayType("application/vnd.apple.mpegurl")) {
+    v.src = w.hls;
+  } else {
+    return youtubeFrame(w.id, w.title);
+  }
+  return v;
+}
 function openPlayer(w, btn) {
   opener = btn;
   reelWasPlaying = !reel.paused; reel.pause();
   stage.className = "stage" + (w.tall ? " tall" : "");
-  let f;
-  if (w.video) {
-    f = document.createElement("video");
-    f.src = w.video; f.controls = true; f.autoplay = true; f.playsInline = true;
-    if (w.poster) f.poster = w.poster;
-  } else {
-    f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + w.youtube + "?autoplay=1&rel=0";
-    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
-  }
-  f.title = w.title;
-  stage.replaceChildren(f);
+  stage.replaceChildren(w.own ? streamPlayer(w) : youtubeFrame(w.youtube, w.title));
   modal.hidden = false; document.body.style.overflow = "hidden"; closeBtn.focus();
 }
 function closePlayer() {
+  if (hls) { hls.destroy(); hls = null; }
   modal.hidden = true; stage.replaceChildren(); document.body.style.overflow = "";
   if (reelWasPlaying) reel.play().catch(() => {});
   if (opener) opener.focus();
@@ -424,12 +451,12 @@ function card(w) {
   const play = document.createElement("span"); play.className = "play"; btn.appendChild(play);
   if (w.length) { const l = document.createElement("span"); l.className = "len"; l.textContent = w.length; btn.appendChild(l); }
   btn.addEventListener("click", () => openPlayer(w, btn));
-  if (w.video && !reduce) {
+  if (w.preview && !reduce) {
     let pv = null;
     btn.addEventListener("pointerenter", e => {
       if (e.pointerType !== "mouse") return;
       pv = document.createElement("video");
-      Object.assign(pv, { src: w.video, muted: true, loop: true, playsInline: true, preload: "auto" });
+      Object.assign(pv, { src: w.preview, muted: true, loop: true, playsInline: true, preload: "auto" });
       pv.style.opacity = 0; pv.addEventListener("playing", () => pv && (pv.style.opacity = 1));
       btn.insertBefore(pv, play); pv.play().catch(() => {});
     });
