@@ -15,7 +15,7 @@ if (location.hostname.endsWith("github.io"))
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pranjal | Video Editor from Nepal">
 <meta property="og:description" content="Short-form, YouTube, gaming and documentary edits. Quick to reply, easy to work with.">
-<meta property="og:image" content="https://pranjaledits.pranjaljoshi68.workers.dev/videos/reel.jpg">
+<meta property="og:image" content="https://pranjaledits.pranjaljoshi68.workers.dev/videos/reel-a.jpg">
 <meta property="og:url" content="https://pranjaledits.pranjaljoshi68.workers.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0c0f">
@@ -23,7 +23,6 @@ if (location.hostname.endsWith("github.io"))
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="videos/reel.jpg">
 <script async src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 
 <style>
@@ -163,6 +162,7 @@ section{padding-block:clamp(64px,9vw,112px) 0;scroll-margin-top:60px}
 .modal[hidden]{display:none}
 .stage{position:relative;width:min(1040px,100%,calc(86svh * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
 .stage.tall{width:min(100%,calc(86svh * 9 / 16));aspect-ratio:9/16}
+.stage .nostream{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:24px;text-align:center;color:#fff}
 .stage iframe,.stage video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
 .close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111215;font-size:24px;line-height:1;cursor:pointer}
 .close:hover{background:var(--red);color:#fff}
@@ -219,7 +219,7 @@ section{padding-block:clamp(64px,9vw,112px) 0;scroll-margin-top:60px}
   <div class="suite" aria-label="Showreel">
     <div class="wrap"><div class="deck">
       <div class="monitor">
-        <video id="reel" muted loop playsinline preload="auto" poster="videos/reel.jpg" aria-label="Showreel of recent edits, muted"></video>
+        <video id="reel" muted loop playsinline preload="auto" aria-label="Showreel of recent edits, muted"></video>
         <span class="rec"><i></i>Showreel</span>
         <button class="toggle" id="reelToggle" type="button" aria-label="Pause showreel"></button>
       </div>
@@ -330,8 +330,12 @@ const SITE = {
    YouTube embed:  id: "ID", youtube: "ID"   (the part after v= or /shorts/)
    tall: true      for vertical videos (they go in the Shorts row)
    featured: true  makes one landscape video big, with a note beside it
-   length:         shown on the thumbnail, e.g. "1:12" */
+   length:         shown on the thumbnail, e.g. "1:12"
+   notOnYouTube: true   own video with no YouTube upload: id is just a folder name, no YouTube fallback
+   swap: true      videos marked swap trade places at random on every visit (and in the showreel) */
 const WORKS = [
+  { id: "baby-8-weeks", title: "What your baby looks like at 8 weeks", type: "Health explainer Short", length: "1:02", tall: true, own: true, notOnYouTube: true, swap: true },
+  { id: "yolk-sac",     title: "You had a yolk sac before you were born", type: "Health explainer Short", length: "0:20", tall: true, own: true, notOnYouTube: true, swap: true },
   { id: "MfAQJ_S0PNA", title: "What no sleep does to your brain", type: "Animated psychology Short", length: "0:47", tall: true, own: true },
   { id: "XzIercoJqX0", title: "She threw a trolley at a cop car",  type: "Commentary Short",          length: "0:24", tall: true, own: true },
   { id: "V2fYe-DUsUM", title: "He flipped off a royal guard",      type: "Commentary Short",          length: "0:18", tall: true, own: true },
@@ -341,6 +345,7 @@ const WORKS = [
   { id: "Zc6FgLPK1u4", title: "Valorant edit", type: "Gaming", length: "0:58", featured: true,
     note: "A one-minute Valorant edit with motion-blur transitions, colour shifts and glow effects.",
     own: true },
+  { id: "monster-within", title: "The Monster Within", type: "Animated video essay", length: "1:19", own: true, notOnYouTube: true },
   { id: "Dp3IESaTwDk", title: "Documentary",               type: "Documentary",  length: "1:18", own: true },
   { id: "lFVOBqX_5FE", title: "Valorant montage",          type: "Gaming",       length: "2:18", own: true },
   { id: "HvUOHme0ZlU", title: "Financial advice",          type: "Talking head", length: "1:12", own: true },
@@ -349,18 +354,27 @@ const WORKS = [
   { id: "WF7i8mt6y7A", title: "A slow autumn day in my life", type: "Vlog for Laurissa Adame", length: "12:49", youtube: "WF7i8mt6y7A" }
 ];
 
-/* The showreel at the top: which edit plays from second "start" to "end" of videos/reel.mp4 */
-const REEL = { src: "videos/reel.mp4", clips: [
-  { id: "lFVOBqX_5FE", start: 0,    end: 3.2 },
-  { id: "MfAQJ_S0PNA", start: 3.2,  end: 6.4 },
-  { id: "Dp3IESaTwDk", start: 6.4,  end: 9.6 },
-  { id: "jG3_yLvm8sA", start: 9.6,  end: 12.8 },
-  { id: "XzIercoJqX0", start: 12.8, end: 16 },
-  { id: "Zc6FgLPK1u4", start: 16,   end: 19.2 },
-  { id: "HvUOHme0ZlU", start: 19.2, end: 22.4 },
-  { id: "OeMRE6h3V6w", start: 22.4, end: 25.6 },
-  { id: "oj4H2gVJph8", start: 25.6, end: 28.8 }
-]};
+/* The showreel at the top. Two versions with the swap videos in opposite order;
+   each visit plays one at random. Each clip: which edit plays from second "start" to "end". */
+const REEL_REST = [
+  { id: "lFVOBqX_5FE", start: 9.6,  end: 12.8 },
+  { id: "MfAQJ_S0PNA", start: 12.8, end: 16 },
+  { id: "Dp3IESaTwDk", start: 16,   end: 19.2 },
+  { id: "jG3_yLvm8sA", start: 19.2, end: 22.4 },
+  { id: "XzIercoJqX0", start: 22.4, end: 25.6 },
+  { id: "Zc6FgLPK1u4", start: 25.6, end: 28.8 },
+  { id: "HvUOHme0ZlU", start: 28.8, end: 32 },
+  { id: "OeMRE6h3V6w", start: 32,   end: 35.2 },
+  { id: "oj4H2gVJph8", start: 35.2, end: 38.4 }
+];
+const REELS = [
+  { src: "videos/reel-a.mp4", poster: "videos/reel-a.jpg", clips: [
+    { id: "baby-8-weeks", start: 0, end: 3.2 }, { id: "monster-within", start: 3.2, end: 6.4 },
+    { id: "yolk-sac", start: 6.4, end: 9.6 }, ...REEL_REST ] },
+  { src: "videos/reel-b.mp4", poster: "videos/reel-b.jpg", clips: [
+    { id: "yolk-sac", start: 0, end: 3.2 }, { id: "monster-within", start: 3.2, end: 6.4 },
+    { id: "baby-8-weeks", start: 6.4, end: 9.6 }, ...REEL_REST ] }
+];
 /* ===================================================== */
 
 {
@@ -373,6 +387,14 @@ WORKS.forEach(w => {
   w.preview = "videos/preview/" + w.id + ".mp4";
   w.poster = w.poster || "videos/posters/" + w.id + ".jpg";
 });
+/* Swap videos: shuffle them among their own slots, and pick a showreel version, each at random */
+{
+  const slots = WORKS.map((w, i) => w.swap ? i : -1).filter(i => i >= 0);
+  const picks = slots.map(i => WORKS[i]);
+  for (let i = picks.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [picks[i], picks[j]] = [picks[j], picks[i]]; }
+  slots.forEach((s, k) => WORKS[s] = picks[k]);
+}
+const REEL = REELS[Math.floor(Math.random() * REELS.length)];
 const posterOf = w => w.poster || (w.youtube ? "https://i.ytimg.com/vi/" + w.youtube + "/hqdefault.jpg" : "");
 
 document.querySelectorAll("[data-name]").forEach(el => el.textContent = SITE.name);
@@ -421,15 +443,22 @@ function streamPlayer(w) {
       if (!d.fatal) return;
       if (d.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
       else if (d.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
-      else { hls.destroy(); hls = null; stage.replaceChildren(youtubeFrame(w.id, w.title)); }
+      else { hls.destroy(); hls = null; stage.replaceChildren(fallback(w)); }
     });
     hls.loadSource(w.hls); hls.attachMedia(v);
   } else if (v.canPlayType("application/vnd.apple.mpegurl")) {
     v.src = w.hls;
   } else {
-    return youtubeFrame(w.id, w.title);
+    return fallback(w);
   }
   return v;
+}
+/* When streaming fails: the YouTube upload, or a note if the video is only on this site */
+function fallback(w) {
+  if (!w.notOnYouTube) return youtubeFrame(w.id, w.title);
+  const p = document.createElement("p"); p.className = "nostream";
+  p.textContent = "This video couldn't load. Please refresh the page and try again.";
+  return p;
 }
 function openPlayer(w, btn) {
   opener = btn;
@@ -514,6 +543,7 @@ for (let t = 0; t < total; t += 5) {
   const s = document.createElement("span"); s.style.left = (t / total * 100) + "%";
   s.textContent = "0:" + String(t).padStart(2, "0"); ruler.appendChild(s);
 }
+reel.poster = REEL.poster;
 reel.src = REEL.src;
 const pad = n => String(n).padStart(2, "0");
 let current = null;
