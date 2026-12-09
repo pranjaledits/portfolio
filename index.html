@@ -11,10 +11,10 @@ if (location.hostname.endsWith("github.io"))
 </script>
 <link rel="canonical" href="https://pranjaledits.github.io/portfolio/">
 <title>Pranjal | Video Editor</title>
-<meta name="description" content="Video editor from Nepal. Short-form, YouTube, gaming and documentary edits. Flexible on pricing and schedule.">
+<meta name="description" content="Video editor from Nepal. Short-form, YouTube, gaming, anime and documentary edits. Flexible on pricing and schedule.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pranjal | Video Editor from Nepal">
-<meta property="og:description" content="Short-form, YouTube, gaming and documentary edits. Quick to reply, easy to work with.">
+<meta property="og:description" content="Short-form, YouTube, gaming, anime and documentary edits. Quick to reply, easy to work with.">
 <meta property="og:image" content="https://pranjaledits.github.io/portfolio/videos/reel-a.jpg">
 <meta property="og:url" content="https://pranjaledits.github.io/portfolio/">
 <meta name="twitter:card" content="summary_large_image">
@@ -455,6 +455,7 @@ const WORKS = [
   { id: "baby-8-weeks", title: "What your baby looks like at 8 weeks", type: "Health explainer Short", length: "1:02", tall: true, own: true, notOnYouTube: true, swap: true },
   { id: "Zc6FgLPK1u4", title: "Valorant edit", type: "Gaming edit", length: "0:58", own: true },
   { id: "MfAQJ_S0PNA", title: "What no sleep does to your brain", type: "Animated psychology Short", length: "0:47", tall: true, own: true },
+  { id: "makima",       title: "Makima", type: "Anime character edit", length: "0:27", tall: true, own: true, notOnYouTube: true },
   { id: "yolk-sac",     title: "You had a yolk sac before you were born", type: "Health explainer Short", length: "0:20", tall: true, own: true, notOnYouTube: true, swap: true },
   { id: "Dp3IESaTwDk", title: "Documentary",               type: "Documentary",  length: "1:18", own: true },
   { id: "XzIercoJqX0", title: "She threw a trolley at a cop car",  type: "Commentary Short", length: "0:24", tall: true, own: true },
@@ -462,6 +463,7 @@ const WORKS = [
   { id: "OeMRE6h3V6w", title: "10 people vanished. The ship kept sailing", type: "Documentary-style Short", length: "0:35", tall: true, own: true },
   { id: "HvUOHme0ZlU", title: "Financial advice",          type: "Talking head", length: "1:12", own: true },
   { id: "V2fYe-DUsUM", title: "He flipped off a royal guard",      type: "Commentary Short", length: "0:18", tall: true, own: true },
+  { id: "aura-farmers", title: "Biggest aura farmers in anime", type: "Anime edit Short", length: "0:57", tall: true, own: true, notOnYouTube: true },
   { id: "jG3_yLvm8sA", title: "Humorous and meme content", type: "Long format",  length: "0:34", own: true },
   { id: "iyGJWLVMHYA", title: "Cinema.",                   type: "Football Short for sjfootball", length: "0:42", tall: true, youtube: "iyGJWLVMHYA" },
   { id: "oj4H2gVJph8", title: "Meme-heavy content",        type: "YouTube",      length: "0:20", own: true },
@@ -656,7 +658,7 @@ new ResizeObserver(() => { if (bin.clientWidth !== lastW) { lastW = bin.clientWi
 $("statEdits").dataset.to = WORKS.length;
 $("statShorts").dataset.to = WORKS.filter(w => w.tall).length;
 $("statLong").dataset.to = WORKS.filter(w => !w.tall).length;
-const words = ["Short-form", "YouTube", "Gaming montages", "Documentary", "Video essays", "Talking heads", "Colour grading", "Sound design", "Captions", "Motion graphics", "Hooks that hold"];
+const words = ["Short-form", "YouTube", "Gaming montages", "Anime edits", "Documentary", "Video essays", "Talking heads", "Colour grading", "Sound design", "Captions", "Motion graphics", "Hooks that hold"];
 const line = words.join("  \u2726  ") + "  \u2726  ";
 $("tickA").textContent = line + line;
 $("tickB").textContent = [...words].reverse().join("  \u2726  ") + "  \u2726  " + [...words].reverse().join("  \u2726  ") + "  \u2726  ";
