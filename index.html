@@ -451,6 +451,7 @@ const SITE = {
    notOnYouTube: true   own video with no YouTube upload: id is just a folder name, no YouTube fallback
    swap: true      the videos marked swap trade places at random on every visit (and in the showreel) */
 const WORKS = [
+  { id: "nagwell", title: "Nagwell: 30-second app promo", type: "Animated product video, concept for a fictional app", length: "0:30", own: true, notOnYouTube: true, file: "Nagwell_demo_1080p.mp4", poster: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'%3E%3Cpath fill='%23FF5A3C' d='M0 0h1280v720H0z'/%3E%3Cg transform='translate(140 165) scale(1.17)'%3E%3Cpath fill='%23fff' d='M78 20H242Q302 20 302 80V196Q302 256 242 256H150L84 310Q76 314 76 304V256Q18 254 18 196V80Q18 20 78 20Z'/%3E%3Cg fill='%232A0F2E'%3E%3Ccircle cx='120' cy='156' r='16'/%3E%3Ccircle cx='216' cy='156' r='16'/%3E%3C/g%3E%3Cg fill='none' stroke='%232A0F2E' stroke-width='15' stroke-linecap='round'%3E%3Cpath d='M84 82l54-8M182 72l54 9'/%3E%3Cpath stroke-width='12' d='M132 212q28 24 56 0'/%3E%3C/g%3E%3C/g%3E%3Cpath fill='%23fff' d='M542 400V286H579L620 363H620V286H647V400H612L570 321H569V400ZM678 402Q672 402 665 400Q659 398 655 392Q651 387 651 378Q651 369 655 364Q658 359 663 356Q669 352 675 351Q682 349 688 348Q697 346 702 345Q706 344 708 343Q709 341 709 339Q709 334 706 331Q702 329 696 329Q692 329 688 330Q685 332 682 335Q680 339 680 345L655 343Q655 333 658 325Q662 318 668 314Q675 310 682 308Q690 307 697 307Q711 307 719 312Q728 317 732 326Q737 336 737 350V366Q737 371 737 377Q737 383 737 389Q737 394 737 400H713Q713 394 713 387Q713 381 713 374H711Q711 382 706 388Q702 395 695 399Q688 402 678 402ZM690 382Q693 382 696 381Q700 380 703 377Q706 375 708 370Q709 366 709 359V355L714 354Q713 356 709 358Q706 359 702 360Q698 361 694 362Q690 362 687 364Q683 365 681 367Q679 369 679 373Q679 377 682 380Q686 382 690 382ZM778 427Q763 427 754 425Q745 422 741 418Q737 414 737 408Q737 401 743 396Q749 392 761 390V389Q752 389 747 386Q742 383 742 378Q742 373 746 369Q751 365 761 365V364Q752 361 747 355Q741 349 741 339Q741 330 746 323Q750 317 759 313Q768 309 780 309H826V331L794 327V328Q809 330 814 334Q819 339 819 345Q819 352 815 357Q811 362 803 364Q795 367 783 367Q779 367 775 367Q771 367 768 366Q765 367 764 368Q762 370 762 371Q762 372 763 372Q763 373 765 373Q766 373 768 373H795Q799 373 804 374Q810 374 815 376Q821 378 824 383Q828 388 828 397Q828 408 822 414Q817 421 806 424Q795 427 778 427ZM778 403Q789 403 795 402Q800 401 802 400Q804 398 804 397Q804 394 802 393Q801 392 799 391Q797 390 795 390Q793 390 792 390H769Q763 392 761 394Q759 395 759 397Q759 400 761 401Q764 402 768 402Q772 403 778 403ZM781 352Q786 352 789 349Q792 345 792 339Q792 333 789 330Q786 326 781 326Q775 326 772 330Q769 333 769 339Q769 343 770 346Q772 349 774 351Q777 352 781 352ZM847 400 826 309H855L866 377H866L878 309H909L920 377H921L932 309H960L939 400H903L893 339H893L883 400ZM1005 402Q992 402 983 399Q975 395 969 389Q964 382 962 374Q959 366 959 356Q959 347 962 338Q964 329 970 322Q975 315 983 311Q991 307 1003 307Q1015 307 1023 311Q1032 315 1037 322Q1042 329 1043 339Q1044 348 1043 359L977 360V345L1021 344L1018 353Q1019 345 1017 340Q1016 334 1013 331Q1009 329 1003 329Q997 329 993 332Q989 335 988 341Q986 347 986 355Q986 369 991 375Q995 382 1005 382Q1009 382 1012 381Q1015 380 1016 378Q1018 376 1019 373Q1020 370 1019 366L1045 368Q1045 374 1044 380Q1042 386 1038 391Q1033 396 1025 399Q1017 402 1005 402ZM1048 400V280H1076V400ZM1082 400V280H1110V400Z'/%3E%3C/svg%3E" },
   { id: "office-jobs", title: "Are office jobs about to disappear?", type: "YouTube video essay", length: "5:21", own: true, notOnYouTube: true },
   { id: "monster-within", title: "The Monster Within", type: "Animated video essay", length: "1:19", own: true, notOnYouTube: true },
   { id: "baby-8-weeks", title: "What your baby looks like at 8 weeks", type: "Health explainer Short", length: "1:02", tall: true, own: true, notOnYouTube: true, swap: true },
@@ -503,7 +504,7 @@ const byId = Object.fromEntries(WORKS.map(w => [w.id, w]));
 WORKS.forEach(w => {
   if (!w.own) return;
   w.hls = "videos/hls/" + w.id + "/master.m3u8";
-  w.preview = "videos/preview/" + w.id + ".mp4";
+  w.preview = w.file ? w.file + "#t=15.3" : "videos/preview/" + w.id + ".mp4";
   w.poster = w.poster || "videos/posters/" + w.id + ".jpg";
 });
 /* Swap videos: shuffle them among their own slots, and pick a showreel version, each at random */
@@ -556,7 +557,9 @@ function youtubeFrame(id, title) {
 function streamPlayer(w) {
   const v = document.createElement("video");
   v.controls = true; v.autoplay = true; v.playsInline = true; v.poster = w.poster; v.title = w.title;
-  if (window.Hls && Hls.isSupported()) {
+  if (w.file) {
+    v.src = w.file;   // a plain MP4, no streaming files
+  } else if (window.Hls && Hls.isSupported()) {
     hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
     hls.on(Hls.Events.ERROR, (e, d) => {
       if (!d.fatal) return;
@@ -665,7 +668,7 @@ const words = ["Short-form", "YouTube", "Gaming montages", "Anime edits", "Docum
 const line = words.join("  \u2726  ") + "  \u2726  ";
 $("tickA").textContent = line + line;
 $("tickB").textContent = [...words].reverse().join("  \u2726  ") + "  \u2726  " + [...words].reverse().join("  \u2726  ") + "  \u2726  ";
-const own = WORKS.filter(w => w.preview);
+const own = WORKS.filter(w => w.preview && !w.file);
 const strip = $("strip");
 [...own, ...own].forEach(w => {
   const v = document.createElement(reduce ? "img" : "video");
